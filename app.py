@@ -11,7 +11,7 @@ from rag.retriever import build_retriever
 
 st.set_page_config(page_title="Policy RAG Engine", layout="wide")
 st.title("Policy Q&A with cited sources")
-st.caption("Hybrid retrieval (BM25 + MiniLM embeddings) over a sample company policy corpus.")
+st.caption("Semantic retrieval (MiniLM embeddings) over a sample company policy corpus, with cited sources.")
 
 generator_name = st.sidebar.selectbox("Answer generator", ["extractive", "ollama", "openai"])
 st.sidebar.markdown("`ollama` needs a local Ollama server; `openai` reads `LLM_API_KEY` and `LLM_BASE_URL`.")
