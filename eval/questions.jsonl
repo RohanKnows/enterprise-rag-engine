@@ -1,0 +1,56 @@
+{"question": "How much money do I get to set up my home desk and chair?", "doc_id": "01_remote_work", "section": "Home office stipend", "answerable": true}
+{"question": "Can I work from Spain for a few weeks?", "doc_id": "01_remote_work", "section": "Working from another country", "answerable": true}
+{"question": "What hours do I need to be reachable for meetings?", "doc_id": "01_remote_work", "section": "Core hours", "answerable": true}
+{"question": "Do I get paid for my home broadband?", "doc_id": "01_remote_work", "section": "Internet allowance", "answerable": true}
+{"question": "When can a new hire start working from home?", "doc_id": "01_remote_work", "section": "Eligibility", "answerable": true}
+{"question": "How many vacation days do full-time staff get each year?", "doc_id": "02_leave", "section": "Annual leave", "answerable": true}
+{"question": "Can unused holiday roll over into next year?", "doc_id": "02_leave", "section": "Annual leave", "answerable": true}
+{"question": "How far ahead must I request a two-week holiday?", "doc_id": "02_leave", "section": "Requesting leave", "answerable": true}
+{"question": "When do I need a doctor's note for being ill?", "doc_id": "02_leave", "section": "Sick leave", "answerable": true}
+{"question": "How long is paternity leave for a father?", "doc_id": "02_leave", "section": "Parental leave", "answerable": true}
+{"question": "Is there paid time off when a relative dies?", "doc_id": "02_leave", "section": "Bereavement leave", "answerable": true}
+{"question": "What is the deadline to file an expense claim?", "doc_id": "03_expenses", "section": "General rules", "answerable": true}
+{"question": "Who has to approve a 1500 dollar expense?", "doc_id": "03_expenses", "section": "Approval limits", "answerable": true}
+{"question": "What is the limit for taking a client to dinner?", "doc_id": "03_expenses", "section": "Meals", "answerable": true}
+{"question": "Will the company pay for my speeding ticket?", "doc_id": "03_expenses", "section": "Non-reimbursable items", "answerable": true}
+{"question": "When will my approved expenses be paid out?", "doc_id": "03_expenses", "section": "Payment timing", "answerable": true}
+{"question": "Can I fly business class to New York?", "doc_id": "04_travel", "section": "Air travel class", "answerable": true}
+{"question": "What is the nightly budget for a hotel?", "doc_id": "04_travel", "section": "Hotels", "answerable": true}
+{"question": "Do I need receipts for food on an overnight work trip?", "doc_id": "04_travel", "section": "Per diem", "answerable": true}
+{"question": "Can I book my flight on a cheaper website instead of the portal?", "doc_id": "04_travel", "section": "Booking", "answerable": true}
+{"question": "Am I insured when travelling for work?", "doc_id": "04_travel", "section": "Travel insurance", "answerable": true}
+{"question": "What is the minimum password length?", "doc_id": "05_information_security", "section": "Passwords and authentication", "answerable": true}
+{"question": "Can I check work email on my own phone?", "doc_id": "05_information_security", "section": "Devices", "answerable": true}
+{"question": "How do I get a tool that is not in the software catalogue?", "doc_id": "05_information_security", "section": "Software installation", "answerable": true}
+{"question": "What should I do with a suspicious email?", "doc_id": "05_information_security", "section": "Phishing", "answerable": true}
+{"question": "When is a departing employee's account switched off?", "doc_id": "05_information_security", "section": "Leavers", "answerable": true}
+{"question": "Can I paste customer data into ChatGPT?", "doc_id": "06_data_classification", "section": "Using data in analytics and AI tools", "answerable": true}
+{"question": "How long do we keep customer records?", "doc_id": "06_data_classification", "section": "Retention", "answerable": true}
+{"question": "How quickly must a data leak be reported?", "doc_id": "06_data_classification", "section": "Data breaches", "answerable": true}
+{"question": "Can I email a confidential contract to a vendor?", "doc_id": "06_data_classification", "section": "Sharing externally", "answerable": true}
+{"question": "What counts as restricted data?", "doc_id": "06_data_classification", "section": "Classification levels", "answerable": true}
+{"question": "How fast must on-call respond to a SEV1 page?", "doc_id": "07_incident_response", "section": "Declaring an incident", "answerable": true}
+{"question": "How often is the status page updated during a major outage?", "doc_id": "07_incident_response", "section": "Customer communication", "answerable": true}
+{"question": "When is the postmortem due after an incident?", "doc_id": "07_incident_response", "section": "Post-incident review", "answerable": true}
+{"question": "How much extra do engineers get for being on call?", "doc_id": "07_incident_response", "section": "On-call compensation", "answerable": true}
+{"question": "Can I accept a 100 dollar gift from a supplier?", "doc_id": "08_code_of_conduct", "section": "Gifts and hospitality", "answerable": true}
+{"question": "How can I report misconduct anonymously?", "doc_id": "08_code_of_conduct", "section": "Speaking up", "answerable": true}
+{"question": "When are promotions decided?", "doc_id": "09_performance", "section": "Promotions", "answerable": true}
+{"question": "How much can I spend on training and certifications?", "doc_id": "09_performance", "section": "Learning budget", "answerable": true}
+{"question": "How long does a performance improvement plan last?", "doc_id": "09_performance", "section": "Performance improvement plans", "answerable": true}
+{"question": "Does health insurance cover my children?", "doc_id": "10_benefits", "section": "Health insurance", "answerable": true}
+{"question": "Is there a gym allowance?", "doc_id": "10_benefits", "section": "Wellbeing", "answerable": true}
+{"question": "How much does the company put into my pension?", "doc_id": "10_benefits", "section": "Retirement", "answerable": true}
+{"question": "When will my laptop arrive before I join?", "doc_id": "11_onboarding", "section": "Before day one", "answerable": true}
+{"question": "How long is the probation period?", "doc_id": "11_onboarding", "section": "Probation", "answerable": true}
+{"question": "How many quotes do I need for a 20000 dollar purchase?", "doc_id": "12_procurement", "section": "Quotes", "answerable": true}
+{"question": "What are our standard payment terms with suppliers?", "doc_id": "12_procurement", "section": "Payment terms", "answerable": true}
+{"question": "Can I buy a SaaS tool on my corporate card?", "doc_id": "12_procurement", "section": "Software and SaaS", "answerable": true}
+{"question": "What is the company's stock ticker symbol?", "doc_id": null, "section": null, "answerable": false}
+{"question": "Who is the CEO of Northwind?", "doc_id": null, "section": null, "answerable": false}
+{"question": "What is the dress code for client meetings?", "doc_id": null, "section": null, "answerable": false}
+{"question": "Does the office have a cafeteria menu?", "doc_id": null, "section": null, "answerable": false}
+{"question": "How do I book a meeting room?", "doc_id": null, "section": null, "answerable": false}
+{"question": "What programming languages does the engineering team use?", "doc_id": null, "section": null, "answerable": false}
+{"question": "Is there a referral bonus for hiring friends?", "doc_id": null, "section": null, "answerable": false}
+{"question": "What is the parking policy at headquarters?", "doc_id": null, "section": null, "answerable": false}

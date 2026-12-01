@@ -1,49 +1,36 @@
-import os
+"""Streamlit UI: `streamlit run app.py`."""
+
 import streamlit as st
-from langchain_community.vectorstores import Chroma
-from langchain_community.embeddings import HuggingFaceEmbeddings
 
-# Setup local database reference anchors
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-persist_db_path = os.path.join(BASE_DIR, "chroma_db")
+from rag import config
+from rag.chunking import load_corpus
+from rag.embeddings import get_embedder
+from rag.generator import get_generator
+from rag.pipeline import RAGPipeline
+from rag.retriever import build_retriever
 
-st.set_page_config(page_title="Enterprise Policy RAG Engine", layout="wide")
-st.title("🤖 Enterprise Policy RAG Assistant")
-st.write("This intelligence agent queries private vector index files to answer internal compliance questions.")
+st.set_page_config(page_title="Policy RAG Engine", layout="wide")
+st.title("Policy Q&A with cited sources")
+st.caption("Hybrid retrieval (BM25 + MiniLM embeddings) over a sample company policy corpus.")
 
-st.markdown("---")
+generator_name = st.sidebar.selectbox("Answer generator", ["extractive", "ollama", "openai"])
+st.sidebar.markdown("`ollama` needs a local Ollama server; `openai` reads `LLM_API_KEY` and `LLM_BASE_URL`.")
 
-# Spin up our underlying text coordinate matching engine
+
 @st.cache_resource
-def load_vector_db():
-    local_embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
-    return Chroma(persist_directory=persist_db_path, embedding_function=local_embeddings)
+def load_retriever():
+    chunks = load_corpus(config.CORPUS_DIR)
+    return build_retriever(config.DEFAULT_RETRIEVER, chunks, get_embedder(config.DEFAULT_EMBEDDER))
 
-db = load_vector_db()
-retriever = db.as_retriever(search_kwargs={"k": 1})
 
-# Accept user input
-user_query = st.text_input("💬 Ask a question about the corporate handbook:", placeholder="e.g., What is the remote work stipend?")
-
-if user_query:
-    with st.spinner("🔍 Executing semantic index scan..."):
-        matched_docs = retriever.invoke(user_query)
-        
-        if matched_docs:
-            extracted_context = matched_docs[0].page_content
-            
-            st.subheader("🎯 Retrieved Context Layer")
-            st.info(f"**Document Segment Source Block:**\n\n {extracted_context}")
-            
-            st.markdown("---")
-            st.subheader("💡 Generative System Response Blueprint")
-            
-            # Simple simulation of what the answer looks like based on the document facts
-            st.success(
-                f"**System Instructions Compiled:**\n\n"
-                f"\"You are a strict compliance assistant. Use ONLY this extracted fact statement to answer the question: '{extracted_context}'.\"\n\n"
-                f"**Response:**\n\n"
-                f"Verified corporate guidance states: {extracted_context}"
-            )
-        else:
-            st.error("❌ No matching text found in the vector database.")
+question = st.text_input("Ask about the policies", placeholder="How many quotes do I need for a USD 20,000 purchase?")
+if question:
+    pipeline = RAGPipeline(load_retriever(), get_generator(generator_name), config.TOP_K, config.MIN_SCORE["minilm"])
+    with st.spinner("Searching the policies..."):
+        answer = pipeline.ask(question)
+    (st.warning if answer.abstained else st.success)(answer.text)
+    st.subheader("Sources")
+    for i, hit in enumerate(answer.sources, 1):
+        label = f"[{i}] {hit.chunk.title} > {hit.chunk.section}" + ("  (cited)" if i in answer.cited else "")
+        with st.expander(label):
+            st.write(hit.chunk.text)

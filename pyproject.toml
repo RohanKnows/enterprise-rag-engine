@@ -1,0 +1,11 @@
+[project]
+name = "enterprise-rag-engine"
+version = "0.2.0"
+description = "Hybrid-retrieval RAG over policy documents, with citations, abstention and evaluation."
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 120
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

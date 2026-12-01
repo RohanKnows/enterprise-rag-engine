@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  test-and-evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: pytest -q
+      - name: Evaluate retrieval with MiniLM embeddings
+        run: python -m rag.cli eval --embedder minilm --out eval/results.md
+      - name: Publish results
+        run: cat eval/results.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit updated results
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add eval/results.md
+          git diff --cached --quiet || (git commit -m "Update evaluation results [skip ci]" && git push)
